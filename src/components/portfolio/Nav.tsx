@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#community", label: "Community" },
-  { href: "#writing", label: "Writing" },
-  { href: "#contact", label: "Contact" },
-];
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/writing", label: "Writing" },
+  { to: "/speaking", label: "Speaking" },
+  { to: "/contact", label: "Contact" },
+] as const;
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,31 +22,37 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "backdrop-blur-xl bg-background/70 border-b border-border" : "bg-transparent"
+        scrolled ? "backdrop-blur-xl bg-background/80 border-b border-border" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#home" className="group flex items-center gap-2 font-display text-lg tracking-tight">
+        <Link to="/" className="group flex items-center gap-2 font-display text-lg tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground font-bold">
             OL
           </span>
           <span className="hidden sm:inline">Oluwaseun Lawal</span>
-        </a>
-        <ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+        </Link>
+        <ul className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
           {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="hover:text-foreground transition-colors">
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                activeOptions={{ exact: l.to === "/" }}
+                activeProps={{ className: "text-primary" }}
+                inactiveProps={{ className: "hover:text-foreground" }}
+                className="transition-colors"
+              >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        <a
-          href="#contact"
+        <Link
+          to="/contact"
           className="hidden md:inline-flex items-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
         >
           Let's talk
-        </a>
+        </Link>
         <button
           className="md:hidden text-foreground"
           onClick={() => setOpen((v) => !v)}
@@ -61,14 +69,17 @@ export function Nav() {
         <div className="md:hidden border-t border-border bg-background/95 backdrop-blur">
           <ul className="flex flex-col px-6 py-4 gap-4">
             {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
+              <li key={l.to}>
+                <Link
+                  to={l.to}
                   onClick={() => setOpen(false)}
-                  className="block py-1 text-muted-foreground hover:text-foreground"
+                  activeOptions={{ exact: l.to === "/" }}
+                  activeProps={{ className: "text-primary" }}
+                  inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
+                  className="block py-1"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

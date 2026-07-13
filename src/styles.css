@@ -36,28 +36,28 @@
 
 :root {
   --radius: 0.75rem;
-  /* Deep charcoal base with warm amber accent */
-  --background: oklch(0.16 0.012 60);
-  --foreground: oklch(0.96 0.008 80);
-  --surface: oklch(0.19 0.014 60);
-  --surface-elevated: oklch(0.23 0.016 60);
-  --card: oklch(0.20 0.014 60);
-  --card-foreground: oklch(0.96 0.008 80);
-  --popover: oklch(0.20 0.014 60);
-  --popover-foreground: oklch(0.96 0.008 80);
-  --primary: oklch(0.78 0.16 68); /* premium warm amber */
-  --primary-foreground: oklch(0.18 0.02 60);
-  --secondary: oklch(0.26 0.016 60);
-  --secondary-foreground: oklch(0.96 0.008 80);
-  --muted: oklch(0.24 0.014 60);
-  --muted-foreground: oklch(0.68 0.02 70);
-  --accent: oklch(0.78 0.16 68);
-  --accent-foreground: oklch(0.18 0.02 60);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.98 0.003 80);
-  --border: oklch(0.30 0.012 60);
-  --input: oklch(0.30 0.012 60);
-  --ring: oklch(0.78 0.16 68);
+  /* Warm cream light theme with premium amber accent */
+  --background: oklch(0.965 0.012 80);
+  --foreground: oklch(0.20 0.02 60);
+  --surface: oklch(0.985 0.008 85);
+  --surface-elevated: oklch(1 0 0);
+  --card: oklch(0.985 0.008 85);
+  --card-foreground: oklch(0.20 0.02 60);
+  --popover: oklch(0.985 0.008 85);
+  --popover-foreground: oklch(0.20 0.02 60);
+  --primary: oklch(0.62 0.16 55); /* rich burnt amber */
+  --primary-foreground: oklch(0.98 0.005 80);
+  --secondary: oklch(0.93 0.014 80);
+  --secondary-foreground: oklch(0.22 0.02 60);
+  --muted: oklch(0.93 0.014 80);
+  --muted-foreground: oklch(0.48 0.02 60);
+  --accent: oklch(0.62 0.16 55);
+  --accent-foreground: oklch(0.98 0.005 80);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 80);
+  --border: oklch(0.88 0.012 75);
+  --input: oklch(0.88 0.012 75);
+  --ring: oklch(0.62 0.16 55);
 }
 
 @layer base {
@@ -87,8 +87,8 @@
 
 @utility grain-bg {
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 10%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 70%);
+    radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, color-mix(in oklab, var(--primary) 5%, transparent), transparent 70%);
 }
 
 @keyframes marquee {
