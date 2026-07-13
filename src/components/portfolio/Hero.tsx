@@ -1,4 +1,5 @@
 import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 const logos = [
   "Elites Africa",
@@ -14,7 +15,7 @@ const logos = [
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-32 pb-16 grain-bg">
+    <section className="relative overflow-hidden pt-32 pb-16 grain-bg">
       <div className="mx-auto max-w-6xl px-6">
         <div data-reveal className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
           <span className="h-px w-8 bg-primary" />
@@ -43,25 +44,25 @@ export function Hero() {
           from fintech and Web3 to entertainment and civic platforms.
         </p>
         <div data-reveal data-reveal-delay="300" className="mt-10 flex flex-wrap gap-3">
-          <a
-            href="#projects"
+          <Link
+            to="/projects"
             className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
           >
             View my work
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-          </a>
-          <a
-            href="#contact"
+          </Link>
+          <Link
+            to="/contact"
             className="group inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-primary hover:text-primary transition"
           >
             Let's talk
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          </Link>
         </div>
       </div>
 
       {/* Marquee */}
-      <div className="mt-24 border-y border-border bg-surface/40 py-6" data-reveal data-reveal-delay="400">
+      <div className="mt-24 border-y border-border bg-surface/60 py-6" data-reveal data-reveal-delay="400">
         <div className="mx-auto max-w-6xl px-6 mb-4">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Selected collaborations</p>
         </div>
@@ -70,7 +71,7 @@ export function Hero() {
             {[...logos, ...logos].map((name, i) => (
               <div
                 key={i}
-                className="mx-6 flex items-center gap-3 whitespace-nowrap font-display text-xl sm:text-2xl text-muted-foreground/70 hover:text-foreground transition"
+                className="mx-6 flex items-center gap-3 whitespace-nowrap font-display text-xl sm:text-2xl text-muted-foreground/80 hover:text-foreground transition"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-primary/70" />
                 {name}
