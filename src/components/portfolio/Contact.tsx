@@ -4,7 +4,7 @@ import { PageHeader } from "./PageHeader";
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
   { icon: Instagram, label: "Instagram", href: "https://instagram.com/od_lawal" },
-  { icon: Mail, label: "Email", href: "mailto:hello@example.com" },
+  { icon: Mail, label: "Email", href: "mailto:hello.misterseun@gmail.com" },
 ];
 
 export function Contact() {
@@ -32,7 +32,7 @@ export function Contact() {
               <ArrowUpRight className="h-4 w-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition" />
             </a>
             <a
-              href="mailto:hello@example.com"
+              href="mailto:hello.misterseun@gmail.com"
               className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-primary hover:text-primary transition"
             >
               Send an email
