@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
+import { PhotoGrid } from "@/components/portfolio/PhotoGrid";
 import { Community } from "@/components/portfolio/Community";
 import { Certifications } from "@/components/portfolio/Certifications";
 
@@ -26,6 +27,7 @@ function AboutPage() {
   return (
     <>
       <About />
+      <PhotoGrid />
       <Community />
       <Certifications />
     </>

@@ -3,7 +3,7 @@ import { Linkedin, Instagram, Mail } from "lucide-react";
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
   { icon: Instagram, label: "Instagram", href: "https://instagram.com/od_lawal" },
-  { icon: Mail, label: "Email", href: "mailto:hello@example.com" },
+  { icon: Mail, label: "Email", href: "mailto:hello.misterseun@gmail.com" },
 ];
 
 export function Footer() {

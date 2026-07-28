@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/portfolio/Hero";
+import { Skills } from "@/components/portfolio/Skills";
 import { Testimonials } from "@/components/portfolio/Testimonials";
 
 export const Route = createFileRoute("/")({
@@ -20,6 +21,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <Skills />
       <Testimonials />
     </>
   );
