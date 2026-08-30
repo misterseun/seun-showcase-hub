@@ -1,8 +1,6 @@
-import { ArrowUpRight, Linkedin, Instagram, Mail } from "lucide-react";
+import { ArrowDown, Linkedin, Instagram, Mail } from "lucide-react";
 import { PageHeader } from "./PageHeader";
 import { CalEmbed } from "./CalEmbed";
-
-const CAL_LINK = "https://cal.com/oluwaseun-lawal-cfqruu/15min";
 
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
@@ -26,13 +24,11 @@ export function Contact() {
         <div className="mx-auto max-w-6xl px-6">
           <div data-reveal data-reveal-delay="200" className="mt-6 flex flex-wrap gap-3">
             <a
-              href={CAL_LINK}
-              target="_blank"
-              rel="noreferrer"
+              href="#book"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
             >
               Book a call
-              <ArrowUpRight className="h-4 w-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition" />
+              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </a>
             <a
               href="mailto:hello.misterseun@gmail.com"
@@ -43,7 +39,7 @@ export function Contact() {
           </div>
 
           {/* Inline Cal.com scheduler */}
-          <div data-reveal data-reveal-delay="280" className="mt-14">
+          <div id="book" data-reveal data-reveal-delay="280" className="mt-14 scroll-mt-28">
             <div className="mb-4 flex items-center gap-4">
               <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Or book a slot right here
