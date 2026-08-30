@@ -53,7 +53,7 @@ export function Contact() {
             <CalEmbed />
           </div>
 
-          <div data-reveal data-reveal-delay="280" className="mt-14 flex items-center gap-4">
+          <div data-reveal data-reveal-delay="320" className="mt-14 flex items-center gap-4">
             <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Find me</span>
             <span className="h-px flex-1 bg-border" />
             <div className="flex items-center gap-3">
