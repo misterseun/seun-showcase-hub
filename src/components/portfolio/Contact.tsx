@@ -1,6 +1,14 @@
-import { ArrowDown, Linkedin, Instagram, Mail } from "lucide-react";
+import { CalendarCheck, Linkedin, Instagram, Mail } from "lucide-react";
 import { PageHeader } from "./PageHeader";
 import { CalEmbed } from "./CalEmbed";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
@@ -23,30 +31,34 @@ export function Contact() {
       <section className="pb-24">
         <div className="mx-auto max-w-6xl px-6">
           <div data-reveal data-reveal-delay="200" className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#book"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
-            >
-              Book a call
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+                >
+                  Book a call
+                  <CalendarCheck className="h-4 w-4 transition-transform group-hover:scale-110" />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-w-3xl w-[calc(100vw-2rem)] p-0 overflow-hidden">
+                <DialogHeader className="px-6 pt-6 pb-2">
+                  <DialogTitle className="font-display text-2xl">Book a 15-minute call</DialogTitle>
+                  <DialogDescription>
+                    Pick a slot that works for you — no new tab needed.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="max-h-[70vh] overflow-y-auto px-4 pb-4">
+                  <CalEmbed />
+                </div>
+              </DialogContent>
+            </Dialog>
             <a
               href="mailto:hello.misterseun@gmail.com"
               className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-primary hover:text-primary transition"
             >
               Send an email
             </a>
-          </div>
-
-          {/* Inline Cal.com scheduler */}
-          <div id="book" data-reveal data-reveal-delay="280" className="mt-14 scroll-mt-28">
-            <div className="mb-4 flex items-center gap-4">
-              <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                Or book a slot right here
-              </span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-            <CalEmbed />
           </div>
 
           <div data-reveal data-reveal-delay="320" className="mt-14 flex items-center gap-4">
