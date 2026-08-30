@@ -39,7 +39,7 @@ export function Contact() {
           </div>
 
           {/* Inline Cal.com scheduler */}
-          <div data-reveal data-reveal-delay="280" className="mt-14">
+          <div id="book" data-reveal data-reveal-delay="280" className="mt-14 scroll-mt-28">
             <div className="mb-4 flex items-center gap-4">
               <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Or book a slot right here
