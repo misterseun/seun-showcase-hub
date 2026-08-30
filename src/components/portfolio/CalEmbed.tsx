@@ -1,67 +1,32 @@
 import { useEffect, useRef } from "react";
 
-declare global {
-  interface Window {
-    Cal?: any;
-  }
-}
-
-const CAL_LINK = "oluwaseun-lawal-cfqruu/15min";
-const EMBED_SRC = "https://app.cal.com/embed/embed.js";
-
 /**
- * Inline Cal.com scheduler. Loads the embed script once, then boots the
- * "15min" namespace into a container div. Re-initialises when the container
- * mounts (e.g. on route change) so the calendar renders each visit.
+ * Inline Cal.com scheduler. Injects the official Cal embed bootstrap verbatim
+ * after the container div is mounted, so window.Cal is defined by the loader
+ * IIFE before the inline/ui calls run.
  */
 export function CalEmbed() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let cancelled = false;
-
-    const boot = () => {
-      if (cancelled || !containerRef.current) return;
-      const Cal = window.Cal;
-      if (!Cal) return;
-      try {
-        Cal("init", "15min", { origin: "https://app.cal.com" });
-        Cal.config = Cal.config || {};
-        Cal.config.forwardQueryParams = true;
-        Cal.ns["15min"]("inline", {
-          elementOrSelector: "#my-cal-inline-15min",
-          config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
-          calLink: CAL_LINK,
-        });
-        Cal.ns["15min"]("ui", {
-          hideEventTypeDetails: false,
-          layout: "month_view",
-        });
-      } catch {
-        /* embed not ready yet — will retry on next effect */
-      }
-    };
-
-    if (window.Cal && (window.Cal as any).loaded) {
-      boot();
-      return;
-    }
-
-    const existing = document.querySelector(`script[src="${EMBED_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", boot);
-      return;
-    }
-
     const script = document.createElement("script");
     script.type = "text/javascript";
-    script.src = EMBED_SRC;
-    script.async = true;
-    script.onload = boot;
+    script.text = `
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "15min", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+Cal.ns["15min"]("inline", {
+  elementOrSelector:"#my-cal-inline-15min",
+  config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+  calLink: "oluwaseun-lawal-cfqruu/15min",
+});
+Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+`;
     document.head.appendChild(script);
 
     return () => {
-      cancelled = true;
+      script.remove();
     };
   }, []);
 
