@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowDown, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import cvAsset from "@/assets/oluwaseun-lawal-cv.pdf.asset.json";
 
 const logos = [
   "Elites Africa",
