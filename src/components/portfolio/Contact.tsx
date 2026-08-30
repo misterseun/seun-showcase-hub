@@ -1,5 +1,8 @@
 import { ArrowUpRight, Linkedin, Instagram, Mail } from "lucide-react";
 import { PageHeader } from "./PageHeader";
+import { CalEmbed } from "./CalEmbed";
+
+const CAL_LINK = "https://cal.com/oluwaseun-lawal-cfqruu/15min";
 
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
