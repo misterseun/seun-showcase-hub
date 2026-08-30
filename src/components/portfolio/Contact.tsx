@@ -1,5 +1,8 @@
 import { ArrowUpRight, Linkedin, Instagram, Mail } from "lucide-react";
 import { PageHeader } from "./PageHeader";
+import { CalEmbed } from "./CalEmbed";
+
+const CAL_LINK = "https://cal.com/oluwaseun-lawal-cfqruu/15min";
 
 const socials = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/lawal-david/" },
@@ -23,7 +26,7 @@ export function Contact() {
         <div className="mx-auto max-w-6xl px-6">
           <div data-reveal data-reveal-delay="200" className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://calendly.com/"
+              href={CAL_LINK}
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
@@ -39,7 +42,18 @@ export function Contact() {
             </a>
           </div>
 
-          <div data-reveal data-reveal-delay="280" className="mt-14 flex items-center gap-4">
+          {/* Inline Cal.com scheduler */}
+          <div data-reveal data-reveal-delay="280" className="mt-14">
+            <div className="mb-4 flex items-center gap-4">
+              <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Or book a slot right here
+              </span>
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <CalEmbed />
+          </div>
+
+          <div data-reveal data-reveal-delay="320" className="mt-14 flex items-center gap-4">
             <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Find me</span>
             <span className="h-px flex-1 bg-border" />
             <div className="flex items-center gap-3">
