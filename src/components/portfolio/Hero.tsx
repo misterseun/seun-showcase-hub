@@ -1,17 +1,22 @@
 import { ArrowUpRight, ArrowDown, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import cvAsset from "@/assets/oluwaseun-lawal-cv.pdf.asset.json";
+import payazaLogo from "@/assets/payaza-logo.webp.asset.json";
+import tribesLogo from "@/assets/tribes-logo.svg.asset.json";
+import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.jpg.asset.json";
+import eieNigeriaLogo from "@/assets/eie-nigeria-logo.png.asset.json";
+import travelbetaLogo from "@/assets/travelbeta-logo.png.asset.json";
+import africanMusicLibraryLogo from "@/assets/african-music-library-logo.png.asset.json";
+import dobleSeisLogo from "@/assets/doble-seis-logo.png.asset.json";
 
 const logos = [
-  "Elites Africa",
-  "Coinley",
-  "Rollpay Africa",
-  "Filmmakers Mart",
-  "Travelbeta",
-  "African Music Library",
-  "Whip Music Africa",
-  "EiE Nigeria",
-  "DSE Africa",
+  { name: "Payaza", src: payazaLogo.url },
+  { name: "Tribes", src: tribesLogo.url },
+  { name: "Filmmakers Mart", src: filmmakersMartLogo.url },
+  { name: "Enough is Enough Nigeria", src: eieNigeriaLogo.url },
+  { name: "Travelbeta", src: travelbetaLogo.url },
+  { name: "African Music Library", src: africanMusicLibraryLogo.url },
+  { name: "Doble Seis", src: dobleSeisLogo.url },
 ];
 
 export function Hero() {
@@ -74,17 +79,21 @@ export function Hero() {
       {/* Marquee */}
       <div className="mt-24 border-y border-border bg-surface/60 py-6" data-reveal data-reveal-delay="400">
         <div className="mx-auto max-w-6xl px-6 mb-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Selected collaborations</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Trusted by teams at:</p>
         </div>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
-            {[...logos, ...logos].map((name, i) => (
+            {[...logos, ...logos].map((logo, i) => (
               <div
                 key={i}
-                className="mx-6 flex items-center gap-3 whitespace-nowrap font-display text-xl sm:text-2xl text-muted-foreground/80 hover:text-foreground transition"
+                className="mx-5 flex h-20 w-44 shrink-0 items-center justify-center rounded-lg border border-border bg-background px-5 py-3 transition hover:border-primary/40"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/70" />
-                {name}
+                <img
+                  src={logo.src}
+                  alt={`${logo.name} logo`}
+                  className="h-full w-full object-contain"
+                  loading={i < logos.length ? "eager" : "lazy"}
+                />
               </div>
             ))}
           </div>
