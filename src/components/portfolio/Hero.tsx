@@ -77,8 +77,8 @@ export function Hero() {
       </div>
 
       {/* Marquee */}
-      <div className="mt-24 border-y border-border bg-surface/60 py-6" data-reveal data-reveal-delay="400">
-        <div className="mx-auto max-w-6xl px-6 mb-4">
+      <div className="mt-24 py-6" data-reveal data-reveal-delay="400">
+        <div className="mx-auto max-w-6xl px-6 mb-5">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Trusted by teams at:</p>
         </div>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
@@ -86,12 +86,12 @@ export function Hero() {
             {[...logos, ...logos].map((logo, i) => (
               <div
                 key={i}
-                className="mx-5 flex h-20 w-44 shrink-0 items-center justify-center rounded-lg border border-border bg-background px-5 py-3 transition hover:border-primary/40"
+                className="mx-8 flex h-14 w-40 shrink-0 items-center justify-center"
               >
                 <img
                   src={logo.src}
                   alt={`${logo.name} logo`}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain grayscale opacity-70 transition hover:grayscale-0 hover:opacity-100"
                   loading={i < logos.length ? "eager" : "lazy"}
                 />
               </div>
