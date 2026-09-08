@@ -1,9 +1,9 @@
 import { ArrowUpRight, ArrowDown, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import cvAsset from "@/assets/oluwaseun-lawal-cv.pdf.asset.json";
-import payazaLogo from "@/assets/payaza-logo.webp.asset.json";
-import tribesLogo from "@/assets/tribes-logo.svg.asset.json";
-import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.jpg.asset.json";
+import payazaLogo from "@/assets/payaza-logo.png.asset.json";
+import tribesLogo from "@/assets/tribes-logo.png.asset.json";
+import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.png.asset.json";
 import eieNigeriaLogo from "@/assets/eie-nigeria-logo.png.asset.json";
 import travelbetaLogo from "@/assets/travelbeta-logo.png.asset.json";
 import africanMusicLibraryLogo from "@/assets/african-music-library-logo.png.asset.json";
@@ -91,7 +91,7 @@ export function Hero() {
                 <img
                   src={logo.src}
                   alt={`${logo.name} logo`}
-                  className="h-full w-full object-contain grayscale opacity-70 transition hover:grayscale-0 hover:opacity-100"
+                  className="h-full w-full object-contain opacity-80 transition hover:opacity-100"
                   loading={i < logos.length ? "eager" : "lazy"}
                 />
               </div>
