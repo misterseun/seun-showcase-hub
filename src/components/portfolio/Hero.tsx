@@ -1,9 +1,9 @@
 import { ArrowUpRight, ArrowDown, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import cvAsset from "@/assets/oluwaseun-lawal-cv.pdf.asset.json";
-import payazaLogo from "@/assets/payaza-logo.webp.asset.json";
-import tribesLogo from "@/assets/tribes-logo.svg.asset.json";
-import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.jpg.asset.json";
+import payazaLogo from "@/assets/payaza-logo.png.asset.json";
+import tribesLogo from "@/assets/tribes-logo.png.asset.json";
+import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.png.asset.json";
 import eieNigeriaLogo from "@/assets/eie-nigeria-logo.png.asset.json";
 import travelbetaLogo from "@/assets/travelbeta-logo.png.asset.json";
 import africanMusicLibraryLogo from "@/assets/african-music-library-logo.png.asset.json";
