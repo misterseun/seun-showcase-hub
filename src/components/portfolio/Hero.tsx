@@ -88,12 +88,12 @@ export function Hero() {
             {[...logos, ...logos].map((logo, i) => (
               <div
                 key={i}
-                className="mx-8 flex h-16 w-40 shrink-0 items-center justify-center"
+                className="mx-10 flex h-20 w-48 shrink-0 items-center justify-center"
               >
                 <img
                   src={logo.src}
                   alt={`${logo.name} logo`}
-                  className="max-h-10 w-auto max-w-[9rem] object-contain opacity-80 transition hover:opacity-100"
+                  className="max-h-12 w-auto max-w-[11rem] object-contain opacity-80 transition hover:opacity-100"
                   loading={i < logos.length ? "eager" : "lazy"}
                 />
               </div>
