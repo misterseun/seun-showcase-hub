@@ -1,13 +1,14 @@
 import { ArrowUpRight, ArrowDown, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import cvAsset from "@/assets/oluwaseun-lawal-cv.pdf.asset.json";
-import payazaLogo from "@/assets/payaza-logo.jpg.asset.json";
+import payazaLogo from "@/assets/payaza-logo.png.asset.json";
 import tribesLogo from "@/assets/tribes-logo.png.asset.json";
 import filmmakersMartLogo from "@/assets/filmmakers-mart-logo.png.asset.json";
 import eieNigeriaLogo from "@/assets/eie-nigeria-logo.png.asset.json";
 import travelbetaLogo from "@/assets/travelbeta-logo.png.asset.json";
 import africanMusicLibraryLogo from "@/assets/african-music-library-logo.png.asset.json";
 import dobleSeisLogo from "@/assets/doble-seis-logo.png.asset.json";
+import stablezactLogo from "@/assets/stablezact-logo.png.asset.json";
 
 const logos = [
   { name: "Payaza", src: payazaLogo.url },
@@ -17,6 +18,7 @@ const logos = [
   { name: "Travelbeta", src: travelbetaLogo.url },
   { name: "African Music Library", src: africanMusicLibraryLogo.url },
   { name: "Doble Seis", src: dobleSeisLogo.url },
+  { name: "Stablezact", src: stablezactLogo.url },
 ];
 
 export function Hero() {
@@ -86,12 +88,12 @@ export function Hero() {
             {[...logos, ...logos].map((logo, i) => (
               <div
                 key={i}
-                className="mx-8 flex h-16 w-40 shrink-0 items-center justify-center"
+                className="mx-10 flex h-20 w-48 shrink-0 items-center justify-center"
               >
                 <img
                   src={logo.src}
                   alt={`${logo.name} logo`}
-                  className="max-h-10 w-auto max-w-[9rem] object-contain opacity-80 transition hover:opacity-100"
+                  className="max-h-12 w-auto max-w-[11rem] object-contain opacity-80 transition hover:opacity-100"
                   loading={i < logos.length ? "eager" : "lazy"}
                 />
               </div>
