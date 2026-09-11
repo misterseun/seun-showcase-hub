@@ -95,7 +95,7 @@ export function Hero() {
                   <img
                     src={logo.src}
                     alt={`${logo.name} logo`}
-                    className={`w-auto object-contain opacity-80 transition hover:opacity-100 ${isAml ? "max-h-[15.6px] max-w-[14.3rem]" : "max-h-12 max-w-[11rem]"}`}
+                    className={`w-auto object-contain opacity-80 transition hover:opacity-100 ${isAml ? "max-h-[3.9rem] max-w-[14.3rem]" : "max-h-12 max-w-[11rem]"}`}
                     loading={i < logos.length ? "eager" : "lazy"}
                   />
                 </div>
