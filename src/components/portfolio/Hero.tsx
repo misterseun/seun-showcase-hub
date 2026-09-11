@@ -85,19 +85,22 @@ export function Hero() {
         </div>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
-            {[...logos, ...logos].map((logo, i) => (
-              <div
-                key={i}
-                className="mx-10 flex h-20 w-48 shrink-0 items-center justify-center"
-              >
-                <img
-                  src={logo.src}
-                  alt={`${logo.name} logo`}
-                  className="max-h-12 w-auto max-w-[11rem] object-contain opacity-80 transition hover:opacity-100"
-                  loading={i < logos.length ? "eager" : "lazy"}
-                />
-              </div>
-            ))}
+            {[...logos, ...logos].map((logo, i) => {
+              const isAml = logo.name === "African Music Library";
+              return (
+                <div
+                  key={i}
+                  className={`mx-10 flex shrink-0 items-center justify-center ${isAml ? "h-[6.5rem] w-[15.6rem]" : "h-20 w-48"}`}
+                >
+                  <img
+                    src={logo.src}
+                    alt={`${logo.name} logo`}
+                    className={`w-auto object-contain opacity-80 transition hover:opacity-100 ${isAml ? "max-h-[15.6px] max-w-[14.3rem]" : "max-h-12 max-w-[11rem]"}`}
+                    loading={i < logos.length ? "eager" : "lazy"}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
