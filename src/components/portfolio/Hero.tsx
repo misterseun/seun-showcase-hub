@@ -18,6 +18,7 @@ const logos = [
   { name: "Travelbeta", src: travelbetaLogo.url },
   { name: "African Music Library", src: africanMusicLibraryLogo.url },
   { name: "Doble Seis", src: dobleSeisLogo.url },
+  { name: "Stablezact", src: stablezactLogo.url },
 ];
 
 export function Hero() {
