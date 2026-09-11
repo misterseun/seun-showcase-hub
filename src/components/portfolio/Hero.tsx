@@ -8,6 +8,7 @@ import eieNigeriaLogo from "@/assets/eie-nigeria-logo.png.asset.json";
 import travelbetaLogo from "@/assets/travelbeta-logo.png.asset.json";
 import africanMusicLibraryLogo from "@/assets/african-music-library-logo.png.asset.json";
 import dobleSeisLogo from "@/assets/doble-seis-logo.png.asset.json";
+import stablezactLogo from "@/assets/stablezact-logo.png.asset.json";
 
 const logos = [
   { name: "Payaza", src: payazaLogo.url },
