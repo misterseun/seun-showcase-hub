@@ -79,8 +79,8 @@ export function Hero() {
       </div>
 
       {/* Marquee */}
-      <div className="mt-24 py-6" data-reveal data-reveal-delay="400">
-        <div className="mx-auto max-w-6xl px-6 mb-5">
+      <div className="mt-14 py-4" data-reveal data-reveal-delay="400">
+        <div className="mx-auto max-w-6xl px-6 mb-3">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Trusted by teams at:</p>
         </div>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
@@ -90,7 +90,7 @@ export function Hero() {
               return (
                 <div
                   key={i}
-                  className={`mx-10 flex shrink-0 items-center justify-center ${isAml ? "h-[6.5rem] w-[15.6rem]" : "h-20 w-48"}`}
+                  className={`mx-5 flex shrink-0 items-center justify-center ${isAml ? "h-[6.5rem] w-[15.6rem]" : "h-20 w-48"}`}
                 >
                   <img
                     src={logo.src}
