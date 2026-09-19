@@ -14,7 +14,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 py-24 sm:py-32">
+    <section id={id} className="scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div data-reveal className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
           <span className="h-px w-8 bg-primary" />
@@ -31,12 +31,12 @@ export function Section({
           <p
             data-reveal
             data-reveal-delay="140"
-            className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed text-balance"
+            className="mt-5 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed text-balance"
           >
             {intro}
           </p>
         )}
-        <div className="mt-14">{children}</div>
+        <div className="mt-10">{children}</div>
       </div>
     </section>
   );

@@ -44,18 +44,11 @@ const services = [
 ];
 
 const skills = [
-  "Growth Marketing",
-  "Lifecycle & CRM",
-  "GTM Strategy",
-  "Product Marketing",
-  "SEO & Content",
-  "Performance Ads",
-  "Web3 & Fintech Marketing",
-  "Brand Strategy",
-  "Copywriting",
-  "Analytics (GA4, Mixpanel, Amplitude)",
-  "Customer.io / Braze / Iterable",
-  "Notion · Figma · Webflow",
+  "Confluence / Google Docs",
+  "Analytics (GA4, Mixpanel, Metabase)",
+  "Customer.io / Braze / MoEngage",
+  "Meta Ads / Google Ads",
+  "Semrush / Google Search Console",
 ];
 
 export function Skills() {
